@@ -76,8 +76,20 @@ describe('MCP HTTP e2e', () => {
     await client.close();
   });
 
-  it('rejeita conexao sem Bearer token', async () => {
-    const { client, transport } = connectedClient(undefined);
-    await expect(client.connect(transport)).rejects.toBeTruthy();
+  it('responde 401 sem Bearer token', async () => {
+    const res = await fetch(baseUrl, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        accept: 'application/json, text/event-stream',
+      },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'initialize',
+        params: {},
+      }),
+    });
+    expect(res.status).toBe(401);
   });
 });

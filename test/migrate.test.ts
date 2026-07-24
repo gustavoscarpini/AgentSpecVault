@@ -5,8 +5,9 @@ import { migrate } from '../src/db/migrate.js';
 const url = process.env.TEST_DATABASE_URL ?? 'postgres://oms:oms@localhost:5432/oms';
 let pool: Pool;
 
-beforeAll(() => {
+beforeAll(async () => {
   pool = new Pool({ connectionString: url });
+  await pool.query('DROP TABLE IF EXISTS specs, schema_migrations CASCADE');
 });
 
 afterAll(async () => {
