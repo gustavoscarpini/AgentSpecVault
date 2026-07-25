@@ -76,6 +76,27 @@ describe('MCP HTTP e2e', () => {
     await client.close();
   });
 
+  it('save_spec com anchored=true sem commit_sha retorna erro estruturado', async () => {
+    const { client, transport } = connectedClient(token);
+    await client.connect(transport);
+
+    const result: any = await client.callTool({
+      name: 'save_spec',
+      arguments: {
+        project_id: 'e2e',
+        anchored: true,
+        title: 'Spec invalida',
+        decision: 'Teste',
+        rationale: 'Teste',
+        body_md: 'corpo',
+      },
+    });
+    expect(result.isError).toBe(true);
+    expect(result.content[0].text).toMatch(/commit_sha/);
+
+    await client.close();
+  });
+
   it('responde 401 sem Bearer token', async () => {
     const res = await fetch(baseUrl, {
       method: 'POST',

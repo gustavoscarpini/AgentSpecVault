@@ -44,16 +44,16 @@ describe('registerTools', () => {
     const server = new McpServer({ name: 't', version: '0.0.0' });
     registerTools(server, repo);
 
-    await expect(
-      callTool(server, 'save_spec', {
-        project_id: 'p',
-        anchored: true,
-        title: 'T',
-        decision: 'D',
-        rationale: 'R',
-        body_md: 'B',
-      }),
-    ).rejects.toThrow();
+    const res: any = await callTool(server, 'save_spec', {
+      project_id: 'p',
+      anchored: true,
+      title: 'T',
+      decision: 'D',
+      rationale: 'R',
+      body_md: 'B',
+    });
+    expect(res.isError).toBe(true);
+    expect(res.content[0].text).toMatch(/commit_sha/);
     expect(repo.insertSpec).not.toHaveBeenCalled();
   });
 

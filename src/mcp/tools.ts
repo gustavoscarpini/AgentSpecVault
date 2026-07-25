@@ -13,13 +13,24 @@ export function registerTools(server: McpServer, repo: SpecRepository): void {
     {
       title: 'Save Spec',
       description:
-        'Salva um snapshot historico do intento (decisao, racional, alternativas) ancorado a um commit. Use quando o plano de design/dev fica pronto.',
+        'Salva um snapshot historico do intento (decisao, racional, alternativas) ancorado a um commit. Use quando o plano de design/dev fica pronto. commit_sha is REQUIRED when anchored=true and MUST be null when anchored=false.',
       inputSchema: saveSpecShape,
     },
     async (args) => {
-      const input = saveSpecInputSchema.parse(args);
-      const result = await repo.insertSpec(input);
-      return { content: [{ type: 'text', text: JSON.stringify(result) }] };
+      const result = saveSpecInputSchema.safeParse(args);
+      if (!result.success) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify({ error: 'validation_failed', issues: result.error.issues }),
+            },
+          ],
+        };
+      }
+      const saved = await repo.insertSpec(result.data);
+      return { content: [{ type: 'text', text: JSON.stringify(saved) }] };
     },
   );
 
@@ -32,8 +43,19 @@ export function registerTools(server: McpServer, repo: SpecRepository): void {
       inputSchema: querySpecsShape,
     },
     async (args) => {
-      const input = querySpecsInputSchema.parse(args);
-      const specs = await repo.searchSpecs(input);
+      const result = querySpecsInputSchema.safeParse(args);
+      if (!result.success) {
+        return {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: JSON.stringify({ error: 'validation_failed', issues: result.error.issues }),
+            },
+          ],
+        };
+      }
+      const specs = await repo.searchSpecs(result.data);
       return { content: [{ type: 'text', text: JSON.stringify(specs) }] };
     },
   );

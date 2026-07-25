@@ -16,7 +16,7 @@ npm run dev               # servidor MCP em http://localhost:3000/mcp
 ## Tools MCP
 
 - `save_spec(envelope)` — valida contrato rigido e persiste a spec.
-- `query_specs(project_id, { text?, tags?, since?, limit? })` — busca specs (FTS).
+- `query_specs({ project_id, text?, tags?, since?, limit? })` — busca specs (FTS).
 
 ## Conectar o agente (Cursor)
 

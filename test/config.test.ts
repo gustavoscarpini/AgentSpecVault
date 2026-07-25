@@ -19,4 +19,10 @@ describe('loadConfig', () => {
   it('lanca sem MCP_TOKEN', () => {
     expect(() => loadConfig({ DATABASE_URL: 'postgres://x' })).toThrow(/MCP_TOKEN/);
   });
+
+  it('lanca com PORT invalido', () => {
+    expect(() =>
+      loadConfig({ DATABASE_URL: 'postgres://x', MCP_TOKEN: 't', PORT: 'abc' }),
+    ).toThrow(/PORT must be a valid number/);
+  });
 });
