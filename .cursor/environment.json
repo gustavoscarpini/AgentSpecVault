@@ -1,0 +1,19 @@
+{
+  "name": "AgentSpecVault MCP",
+  "user": "ubuntu",
+  "install": "bash .cursor/install.sh",
+  "start": "bash .cursor/start.sh",
+  "terminals": [
+    {
+      "name": "mcp-server",
+      "command": "npm run dev",
+      "description": "AgentSpecVault MCP server (Streamable HTTP) on http://localhost:3000/mcp"
+    }
+  ],
+  "ports": [
+    {
+      "name": "mcp",
+      "port": 3000
+    }
+  ]
+}
